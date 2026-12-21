@@ -13,9 +13,9 @@ sequenceDiagram
     Client->>+TravelMate_Server: Search hotels (destination, dates, guests, optional child ages)
     TravelMate_Server->>+Hotels_DB: Query hotels & real-time availability
     Hotels_DB-->>-TravelMate_Server: Matching hotels & pricing
-    TravelMate_Server-->>-Client: Return hotel list (default occupancy applied)
+    TravelMate_Server-->>-Client: Return hotel list (default occupancy applied if not specified)
 
-    alt Apply filters or sorting
+    opt Apply filters or sorting
         Client->>+TravelMate_Server: Filter & sort results (price, rating, amenities)
         TravelMate_Server->>+Hotels_DB: Re-query with filter/sort params
         Hotels_DB-->>-TravelMate_Server: Filtered & sorted list
